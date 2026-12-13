@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livro Primeira Brassagem grátis — 100 primeiras pessoas | José Cervas</title>
+<link rel="icon" href="favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0d0d;color:#f5f0e6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 18px 40px;max-width:480px;margin:0 auto}
+.logo{width:100%;border-radius:16px;display:block}
+.badge{display:inline-block;background:#f5b301;color:#111;font-weight:800;padding:6px 14px;border-radius:999px;margin:20px 0 12px;font-size:15px}
+h1{font-size:32px;line-height:1.15;margin-bottom:10px}
+h1 span{color:#f5b301}
+.sub{color:#cfc8b8;font-size:17px;line-height:1.45;margin-bottom:20px}
+.vagas{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:16px;margin-bottom:20px;text-align:center;font-size:16px;line-height:1.5}
+.vagas b{color:#f5b301}
+.produto{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px;margin-bottom:8px}
+.produto img{width:100%;border-radius:10px;display:block;border:1px solid #333}
+.legenda{font-size:12.5px;color:#9a937f;text-align:center;margin-bottom:20px}
+ul{list-style:none;margin-bottom:22px}
+li{padding:8px 0 8px 30px;position:relative;font-size:16px;line-height:1.4}
+li:before{content:"✓";position:absolute;left:0;color:#f5b301;font-weight:800}
+.receitas{background:#161616;border:1px solid #2c2c2c;border-radius:16px;padding:16px 18px;margin-bottom:22px}
+.receitas h2{font-size:17px;color:#f5b301;margin-bottom:8px}
+.receitas p{font-size:15.5px;line-height:1.65;color:#e8e1d2}
+form{background:#161616;border:1px solid #2c2c2c;border-radius:18px;padding:20px}
+label{display:block;font-size:14px;color:#cfc8b8;margin:14px 0 6px}
+label:first-child{margin-top:0}
+.opcional{color:#8a8474;font-weight:400}
+input[type=text],input[type=email],input[type=tel]{width:100%;padding:14px;border-radius:12px;border:1px solid #3a3a3a;background:#0d0d0d;color:#fff;font-size:16px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:13.5px;color:#bdb5a4;line-height:1.45}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:#f5b301;flex:none}
+.check a{color:#f5b301}
+button{width:100%;background:#f5b301;color:#111;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;margin-top:18px}
+.obs{font-size:13px;color:#9a937f;text-align:center;margin-top:12px;line-height:1.45}
+.app{display:block;text-align:center;background:#1a1a1a;border:2px solid #f5b301;color:#f5b301;border-radius:14px;padding:15px;font-size:17px;font-weight:800;text-decoration:none;margin-top:16px}
+.troca{background:#1a1a1a;border:1px dashed #f5b301;border-radius:16px;padding:16px;margin-top:20px;font-size:15px;line-height:1.5}
+.troca b{color:#f5b301}
+#sucesso{display:none;background:#161616;border:2px solid #f5b301;border-radius:18px;padding:24px 20px;text-align:center;margin-top:20px}
+#sucesso h2{font-size:26px;margin-bottom:10px}
+#sucesso p{color:#cfc8b8;font-size:16px;line-height:1.55}
+footer{text-align:center;color:#8a8474;font-size:13px;margin-top:28px;line-height:1.6}
+footer a{color:#bdb5a4}
+#contador{display:none;font-size:20px;margin-top:6px}
+#contador b{font-size:26px}
+.hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
+#aviso{display:none;background:#2a1400;border:1px solid #f5b301;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px;line-height:1.5;text-align:center}
+#esgotado{display:none;background:#161616;border:2px solid #f5b301;border-radius:18px;padding:24px 20px;text-align:center}
+#esgotado h2{font-size:26px;margin-bottom:10px}
+#esgotado p{color:#cfc8b8;font-size:16px;line-height:1.55}
+button:disabled{opacity:.55;cursor:wait}
+</style>
+</head>
+<body>
+<img class="logo" src="logo.jpg" alt="José Cervas">
+<div class="badge">SÓ AS 100 PRIMEIRAS PESSOAS</div>
+<h1>Livro <span>Primeira Brassagem</span> grátis</h1>
+<p class="sub">Faça a sua cerveja, nós cuidamos do resto. Sem perder o lúpulo, sem receita no papel — 5 litros com o que você já tem em casa.</p>
+
+<div class="vagas">
+  São <b>100 exemplares grátis</b>, um por pessoa.<br>
+  Depois que acabarem, o livro passa a custar <b>R$ 14,90</b>.
+  <!-- Contador real: preenchido pelo Apps Script (doGet). Sem backend, fica escondido — nada de número fixo. -->
+  <div id="contador">Restam <b id="restam">–</b> de 100</div>
+</div>
+
+<div class="produto">
+  <img src="capa-01.jpg" alt="Capa do livro Primeira Brassagem">
+  <img src="interna1-16.jpg" alt="Página interna: mostura no fogão de casa, com desenho explicativo">
+  <img src="receita-31.jpg" alt="Página interna: receita com ingredientes e QR Code">
+</div>
+<p class="legenda">A capa e páginas de dentro do livro — passo a passo com desenhos, sem jargão.</p>
+
+<ul>
+  <li>Livro completo em PDF, do equipamento de casa ao envase</li>
+  <li>5 receitas de 5 litros, cada uma com QR Code pra importar no app</li>
+  <li>Arquivo das receitas (JSON) junto, pra importar tudo de uma vez</li>
+  <li>App José Cervas grátis pra acompanhar sua brassagem</li>
+</ul>
+
+<div class="receitas">
+  <h2>As 5 receitas do livro</h2>
+  <p>1. Blonde Ale do Primeiro Dia<br>
+  2. Pale Ale Cascade<br>
+  3. Weiss da Banana<br>
+  4. Irish Red Rubi<br>
+  5. Stout Seca de Domingo</p>
+</div>
+
+<form id="f">
+  <label for="nome">Seu nome</label>
+  <input id="nome" type="text" placeholder="Como te chamamos?" required>
+  <label for="email">Seu e-mail</label>
+  <input id="email" type="email" placeholder="voce@email.com" required>
+  <label for="whats">Seu WhatsApp <span class="opcional">(opcional, com DDD)</span></label>
+  <input id="whats" type="tel" placeholder="(11) 99999-9999">
+  <div class="check">
+    <input id="idade" type="checkbox" required>
+    <span>Tenho 18 anos ou mais.</span>
+  </div>
+  <div class="check">
+    <input id="dicas" type="checkbox">
+    <span>Quero receber dicas, novidades e ofertas do José Cervas no e-mail/WhatsApp. <span class="opcional">(opcional — o livro chega de qualquer jeito. Posso pedir pra sair quando quiser.)</span> <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener">Política de privacidade</a></span>
+  </div>
+  <!-- Honeypot anti-robô: invisível pra pessoa, robô preenche e é ignorado -->
+  <div class="hp" aria-hidden="true">
+    <label for="empresa">Empresa</label>
+    <input id="empresa" type="text" tabindex="-1" autocomplete="off">
+  </div>
+  <button type="submit" id="botao">QUERO MEU LIVRO GRÁTIS</button>
+  <p class="obs">Você recebe o PDF + receitas no seu e-mail na hora. (Confere o spam, vai que.)</p>
+  <div id="aviso" role="alert"></div>
+</form>
+
+<div id="esgotado">
+  <h2>Os 100 exemplares acabaram 😅</h2>
+  <p>Mas o livro continua aqui: agora por <b>R$ 14,90</b>, com as 5 receitas e o arquivo pra importar no app.</p>
+  <a class="app" id="comprar" href="#" target="_blank" rel="noopener">Comprar o livro — R$ 14,90</a>
+  <a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis</a>
+</div>
+
+<a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis</a>
+
+<div id="sucesso">
+  <h2>Pronto! 🎉</h2>
+  <p id="sucesso-texto">Seu livro já foi enviado pro seu e-mail — confere a caixa de entrada (e o spam, vai que).<br>Enquanto isso, baixe o app grátis e já deixe sua primeira receita pronta:</p>
+  <a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis</a>
+</div>
+
+<div class="troca">
+  <b>Em troca, só um favor:</b> quando sua cerveja ficar pronta, manda uma foto dela e conta como ficou. E se o app te ajudar, deixa uma avaliação honesta na Play Store — boa ou ruim, a gente quer saber a verdade.
+</div>
+
+<footer>
+  Destinado a maiores de 18 anos. Beba com moderação.<br>
+  E beba melhor, fazendo a sua cerveja.<br>
+  contatojosecervas@gmail.com · <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>
+</footer>
+<script>
+// ====== CONFIGURAÇÃO (preencher ao publicar) ======
+// URL do Web App do Apps Script (termina em /exec). Ver PASSO-A-PASSO.md.
+var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTs3KcbtBkcusHfBCFm0cue6K_KpN4rLHZDKgsG3Ebn1MOmV9htbMXyN1F53PfJDcA/exec';
+// Link de compra (Eduzz) pra quando os 100 acabarem. Vazio = botão avisa "em breve".
+var COMPRA_URL = '';
+
+var form = document.getElementById('f');
+var botao = document.getElementById('botao');
+var aviso = document.getElementById('aviso');
+var configurado = APPS_SCRIPT_URL.indexOf('COLE_AQUI') !== 0;
+
+function mostrarAviso(texto) {
+  aviso.textContent = texto;
+  aviso.style.display = 'block';
+  aviso.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function mostrarEsgotado() {
+  form.style.display = 'none';
+  var c = document.getElementById('contador');
+  c.style.display = 'block';
+  document.getElementById('restam').textContent = '0';
+  var e = document.getElementById('esgotado');
+  e.style.display = 'block';
+  var comprar = document.getElementById('comprar');
+  if (COMPRA_URL) { comprar.href = COMPRA_URL; }
+  else { comprar.textContent = 'Comprar o livro — R$ 14,90 (em breve)'; comprar.removeAttribute('href'); }
+}
+
+function atualizarContador(restam) {
+  if (typeof restam !== 'number') return;
+  if (restam <= 0) { mostrarEsgotado(); return; }
+  document.getElementById('restam').textContent = restam;
+  document.getElementById('contador').style.display = 'block';
+}
+
+// Contador ao abrir a página (doGet). Se falhar, a página segue sem número — nunca inventa.
+if (configurado) {
+  fetch(APPS_SCRIPT_URL)
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d && d.ok) atualizarContador(d.restam); })
+    .catch(function(){ /* sem contador, sem urgência falsa */ });
+}
+
+form.addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  aviso.style.display = 'none';
+
+  if (!configurado) {
+    mostrarAviso('O formulário ainda está sendo conectado. Tenta de novo daqui a pouco 🙂');
+    return;
+  }
+
+  var params = new URLSearchParams(location.search);
+  var dados = {
+    nome: document.getElementById('nome').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    whats: document.getElementById('whats').value.trim(),
+    idade: document.getElementById('idade').checked,
+    dicas: document.getElementById('dicas').checked,
+    empresa: document.getElementById('empresa').value, // honeypot
+    origem: params.get('origem') || params.get('utm_source') || ''
+  };
+
+  botao.disabled = true;
+  botao.textContent = 'ENVIANDO...';
+
+  // text/plain evita o preflight de CORS; o Apps Script lê o JSON do corpo.
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify(dados)
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d) {
+    if (d.ok) {
+      form.style.display = 'none';
+      var texto = 'Seu livro já foi enviado pro seu e-mail — confere a caixa de entrada (e o spam, vai que).';
+      if (d.vaga) texto = 'Você garantiu o exemplar nº ' + d.vaga + ' de 100! ' + texto;
+      document.getElementById('sucesso-texto').innerHTML =
+        texto + '<br>Enquanto isso, baixe o app grátis e já deixe sua primeira receita pronta:';
+      var s = document.getElementById('sucesso');
+      s.style.display = 'block';
+      s.scrollIntoView({behavior:'smooth'});
+      atualizarContador(d.restam);
+    } else if (d.erro === 'duplicado') {
+      botao.disabled = false;
+      botao.textContent = 'QUERO MEU LIVRO GRÁTIS';
+      mostrarAviso('Esse e-mail já garantiu um exemplar 🙂 Confere sua caixa de entrada (e o spam). Não achou? Chama a gente: contatojosecervas@gmail.com');
+      atualizarContador(d.restam);
+    } else if (d.erro === 'esgotado') {
+      mostrarEsgotado();
+      document.getElementById('esgotado').scrollIntoView({behavior:'smooth'});
+    } else {
+      botao.disabled = false;
+      botao.textContent = 'QUERO MEU LIVRO GRÁTIS';
+      mostrarAviso(d.mensagem || 'Algo deu errado no envio. Confere os dados e tenta de novo.');
+    }
+  })
+  .catch(function() {
+    botao.disabled = false;
+    botao.textContent = 'QUERO MEU LIVRO GRÁTIS';
+    mostrarAviso('A conexão falhou no meio do caminho. Tenta de novo — se já tiver garantido, a gente te avisa e não gasta outra vaga.');
+  });
+});
+</script>
+</body>
+</html>
