@@ -7,8 +7,8 @@
 <link rel="icon" href="favicon.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0d0d0d;color:#f5f0e6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 18px 40px;max-width:480px;margin:0 auto}
-.logo{width:100%;border-radius:16px;display:block}
+body{background:#000;color:#f5f0e6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 18px 40px;max-width:480px;margin:0 auto}
+.logo{width:min(520px,100%);height:auto;display:block;margin:0 auto}
 .badge{display:inline-block;background:#f5b301;color:#111;font-weight:800;padding:6px 14px;border-radius:999px;margin:20px 0 12px;font-size:15px}
 h1{font-size:32px;line-height:1.15;margin-bottom:10px}
 h1 span{color:#f5b301}
@@ -16,7 +16,10 @@ h1 span{color:#f5b301}
 .vagas{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:16px;margin-bottom:20px;text-align:center;font-size:16px;line-height:1.5}
 .vagas b{color:#f5b301}
 .produto{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px;margin-bottom:8px}
-.produto img{width:100%;border-radius:10px;display:block;border:1px solid #333}
+.produto img{width:100%;border-radius:10px;display:block;border:1px solid #333;cursor:zoom-in}
+.cta-topo{display:block;text-align:center;background:#f5b301;color:#111;border-radius:14px;padding:16px;font-size:18px;font-weight:800;text-decoration:none;margin:0 0 20px}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99;padding:18px;align-items:center;justify-content:center;cursor:zoom-out}
+#lightbox img{max-width:100%;max-height:100%;border-radius:12px}
 .legenda{font-size:12.5px;color:#9a937f;text-align:center;margin-bottom:20px}
 ul{list-style:none;margin-bottom:22px}
 li{padding:8px 0 8px 30px;position:relative;font-size:16px;line-height:1.4}
@@ -32,6 +35,7 @@ input[type=text],input[type=email],input[type=tel]{width:100%;padding:14px;borde
 .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:13.5px;color:#bdb5a4;line-height:1.45}
 .check input{margin-top:3px;width:18px;height:18px;accent-color:#f5b301;flex:none}
 .check a{color:#f5b301}
+input,button{font-family:inherit}
 button{width:100%;background:#f5b301;color:#111;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;margin-top:18px}
 .obs{font-size:13px;color:#9a937f;text-align:center;margin-top:12px;line-height:1.45}
 .app{display:block;text-align:center;background:#1a1a1a;border:2px solid #f5b301;color:#f5b301;border-radius:14px;padding:15px;font-size:17px;font-weight:800;text-decoration:none;margin-top:16px}
@@ -50,6 +54,9 @@ footer a{color:#bdb5a4}
 #esgotado h2{font-size:26px;margin-bottom:10px}
 #esgotado p{color:#cfc8b8;font-size:16px;line-height:1.55}
 button:disabled{opacity:.55;cursor:wait}
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%;height:auto}
+.produto>*{min-width:0}
 </style>
 </head>
 <body>
@@ -65,12 +72,14 @@ button:disabled{opacity:.55;cursor:wait}
   <div id="contador">Restam <b id="restam">–</b> de 100</div>
 </div>
 
+<a class="cta-topo" href="#f">Quero o meu grátis</a>
+
 <div class="produto">
   <img src="capa-01.jpg" alt="Capa do livro Primeira Brassagem">
   <img src="interna1-16.jpg" alt="Página interna: mostura no fogão de casa, com desenho explicativo">
   <img src="receita-31.jpg" alt="Página interna: receita com ingredientes e QR Code">
 </div>
-<p class="legenda">A capa e páginas de dentro do livro — passo a passo com desenhos, sem jargão.</p>
+<p class="legenda">A capa e páginas de dentro do livro — toque pra ampliar. Passo a passo com desenhos, sem jargão.</p>
 
 <ul>
   <li>Livro completo em PDF, do equipamento de casa ao envase</li>
@@ -243,6 +252,11 @@ form.addEventListener('submit', function(ev) {
     mostrarAviso('A conexão falhou no meio do caminho. Tenta de novo — se já tiver garantido, a gente te avisa e não gasta outra vaga.');
   });
 });
+</script>
+<div id="lightbox" role="dialog" aria-label="Página ampliada"><img alt="Página do livro ampliada"></div>
+<script>
+document.querySelectorAll(".produto img").forEach(function(img){img.addEventListener("click",function(){var lb=document.getElementById("lightbox");lb.querySelector("img").src=img.src;lb.style.display="flex";});});
+document.getElementById("lightbox").addEventListener("click",function(){this.style.display="none";});
 </script>
 </body>
 </html>
