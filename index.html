@@ -3,36 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>José Cervas — Em breve</title>
-<meta name="description" content="José Cervas. Faça a sua cerveja, nós cuidamos do resto. Em breve. Siga nossas redes sociais.">
+<title>José Cervas — Faça a sua cerveja, nós cuidamos do resto</title>
+<meta name="description" content="App grátis pra cervejeiro caseiro e livro Primeira Brassagem: 5 litros com o que você tem em casa. Os 100 primeiros exemplares são grátis.">
 <link rel="icon" href="favicon.png">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#000;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px;gap:18px}
-  img.logo{width:min(640px,92vw);height:auto}
-  h1{color:#f5c542;font-size:clamp(40px,9vw,76px);letter-spacing:.14em;font-weight:900}
-  p{font-size:clamp(18px,4.5vw,26px);color:#e8e8e8}
-  .handle{font-size:clamp(22px,5.5vw,34px);font-weight:800}
-  nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
-  nav a{color:#f5c542;text-decoration:none;border:1px solid #f5c542;border-radius:999px;padding:10px 22px;font-weight:700}
-  nav a:hover{background:#f5c542;color:#000}
-  .app{margin-top:14px;color:#bbb;font-size:16px}
-  .app a{color:#f5c542}
-  footer{margin-top:36px;color:#777;font-size:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;text-align:center;padding:32px 20px 28px}
+.logo{width:min(520px,100%);height:auto}
+.slogan{color:#f5c542;font-size:clamp(20px,5vw,30px);font-weight:800;margin:14px auto 6px;max-width:720px}
+.sub{color:#ddd;font-size:clamp(16px,4vw,20px);max-width:680px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;max-width:880px;margin:30px auto 0;text-align:left}
+.card{border:1px solid #333;border-radius:18px;padding:22px;background:#111;display:flex;flex-direction:column}
+.card .selo{align-self:flex-start;background:#f5c542;color:#000;font-size:12px;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.card h2{color:#f5c542;font-size:24px;margin-bottom:8px}
+.card p{color:#ddd;line-height:1.5}
+.card img{width:100%;border-radius:12px;margin-bottom:14px}
+.card .icone{width:96px;height:96px;object-fit:cover}
+#contador{display:none;margin-top:12px;font-size:18px;color:#fff}
+#contador b{color:#f5c542;font-size:26px}
+.btn{display:inline-block;margin-top:auto;padding-top:16px}
+.btn a{display:inline-block;background:#f5c542;color:#000;text-decoration:none;font-weight:900;border-radius:999px;padding:13px 26px}
+nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:32px auto 0}
+nav a{color:#f5c542;text-decoration:none;border:1px solid #f5c542;border-radius:999px;padding:10px 22px;font-weight:700}
+.contact{margin-top:22px;color:#bbb}.contact a{color:#f5c542}
+input,button{font-family:inherit}
+footer{margin-top:34px;color:#777;font-size:14px;line-height:1.6}
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%;height:auto}
 </style>
 </head>
 <body>
-  <img class="logo" src="logo.jpg" alt="José Cervas">
-  <h1>EM BREVE</h1>
-  <p>Siga nossas redes sociais</p>
-  <div class="handle">@jose.cervas</div>
-  <nav>
-    <a href="https://www.instagram.com/jose.cervas">Instagram</a>
-    <a href="https://www.tiktok.com/@jos.cervas">TikTok</a>
-    <a href="https://www.youtube.com/@josecervas">YouTube</a>
-    <a href="https://www.facebook.com/profile.php?id=61597138455496">Facebook</a>
-  </nav>
-  <p class="app">Enquanto isso, <a href="https://play.google.com/store/apps/details?id=com.josecervas.app">baixe o app grátis na Play Store</a></p>
-  <footer>Faça a sua cerveja, nós cuidamos do resto • Destinado a maiores de 18 anos. Beba com moderação.</footer>
+<img class="logo" src="logo.jpg" alt="José Cervas">
+<p class="slogan">Faça a sua cerveja, nós cuidamos do resto</p>
+<p class="sub">Sem perder o lúpulo, sem receita no papel.</p>
+
+<section class="cards">
+<article class="card">
+<span class="selo">APP GRÁTIS</span>
+<img class="icone" src="icone-app.png" alt="Ícone do app José Cervas">
+<h2>App José Cervas</h2>
+<p>Receitas, brassagem guiada com aviso de cada lúpulo, fermentação e calculadoras. Baixe grátis e brasse com o celular do lado da panela.</p>
+<div class="btn"><a href="https://play.google.com/store/apps/details?id=com.josecervas.app">Baixar o app grátis</a></div>
+</article>
+
+<article class="card">
+<span class="selo">SÓ AS 100 PRIMEIRAS PESSOAS</span>
+<img src="capa-01.jpg" alt="Capa do livro Primeira Brassagem">
+<h2>Livro Primeira Brassagem grátis</h2>
+<p>5 litros com o que você tem em casa: panela comum, galão de água como fermentador e garrafa PET. 5 receitas com QR Code pra importar no app. Depois que acabarem, passa a custar R$ 14,90.</p>
+<div id="contador">100 grátis · Restam <b id="restam">–</b> de 100</div>
+<div class="btn"><a id="btn-livro" href="livro/">Pegar o livro grátis</a></div>
+</article>
+</section>
+
+<nav>
+<a href="https://www.instagram.com/jose.cervas">Instagram</a>
+<a href="https://www.tiktok.com/@jos.cervas">TikTok</a>
+<a href="https://www.youtube.com/@JoseCervas">YouTube</a>
+<a href="https://www.facebook.com/profile.php?id=61597138455496">Facebook</a>
+</nav>
+<p class="contact">Contato: <a href="mailto:contatojosecervas@gmail.com">contatojosecervas@gmail.com</a></p>
+<footer>Destinado a maiores de 18 anos. Beba com moderação. E beba melhor, fazendo a sua cerveja.</footer>
+
+<script>
+var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTs3KcbtBkcusHfBCFm0cue6K_KpN4rLHZDKgsG3Ebn1MOmV9htbMXyN1F53PfJDcA/exec';
+fetch(APPS_SCRIPT_URL)
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if (!d || !d.ok) return;
+    var c = document.getElementById('contador');
+    if (d.esgotado || d.restam <= 0) {
+      c.innerHTML = 'Os 100 exemplares grátis acabaram';
+      document.getElementById('btn-livro').textContent = 'Ver o livro';
+    } else {
+      document.getElementById('restam').textContent = d.restam;
+    }
+    c.style.display = 'block';
+  })
+  .catch(function(){ /* sem contador, sem urgência falsa */ });
+</script>
 </body>
 </html>
