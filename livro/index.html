@@ -235,10 +235,59 @@ function atualizarContador(restam) {
 
 // Contador ao abrir a página (doGet). Se falhar, a página segue sem número — nunca inventa.
 if (configurado) {
-  fetch(APPS_SCRIPT_URL)
+  fetch(APPS_SCRIPT_URL, {cache: 'no-store'})
     .then(function(r){ return r.json(); })
     .then(function(d){ if (d && d.ok) atualizarContador(d.restam); })
     .catch(function(){ /* sem contador, sem urgência falsa */ });
+}
+
+function mostrarSucesso(restam) {
+  form.style.display = 'none';
+  document.getElementById('sucesso-texto').innerHTML =
+    'Seu livro já foi enviado pro seu e-mail — confere a caixa de entrada (e o spam, vai que).<br>Enquanto isso, baixe o app grátis e já deixe sua primeira receita pronta:';
+  var s = document.getElementById('sucesso');
+  s.style.display = 'block';
+  s.scrollIntoView({behavior:'smooth'});
+  if (typeof restam === 'number' && restam > 0) {
+    atualizarContador(restam);
+  } else if (typeof restam === 'number') {
+    document.getElementById('restam').textContent = restam;
+    document.getElementById('contador').style.display = 'block';
+  }
+  if (window.jcTrackLead) window.jcTrackLead();
+}
+
+// Se o POST passar de 25s, ele é cancelado no navegador, mas pode ter
+// chegado ao servidor. Confere o contador (sem cache) até 6 vezes, a cada
+// 5s: se o número de vagas caiu, o cadastro entrou e mostra o sucesso.
+// Se não cair, reativa o botão com um aviso pra tentar de novo.
+function verificarAposTimeout(restamAntes, tentativa) {
+  fetch(APPS_SCRIPT_URL, {cache: 'no-store'})
+    .then(function(r){ return r.json(); })
+    .then(function(d) {
+      if (d && d.ok && typeof d.restam === 'number' &&
+          typeof restamAntes === 'number' && d.restam < restamAntes) {
+        mostrarSucesso(d.restam);
+        return;
+      }
+      if (tentativa < 6) {
+        setTimeout(function(){ verificarAposTimeout(restamAntes, tentativa + 1); }, 5000);
+        return;
+      }
+      if (d && d.ok) atualizarContador(d.restam);
+      botao.disabled = false;
+      botao.textContent = 'QUERO MEU LIVRO GRÁTIS';
+      mostrarAviso('A conexão demorou demais e não conseguimos confirmar seu cadastro. Confere seu e-mail (e o spam): se o livro não chegou, tenta de novo — se já tiver garantido, a gente te avisa e não gasta outra vaga.');
+    })
+    .catch(function() {
+      if (tentativa < 6) {
+        setTimeout(function(){ verificarAposTimeout(restamAntes, tentativa + 1); }, 5000);
+        return;
+      }
+      botao.disabled = false;
+      botao.textContent = 'QUERO MEU LIVRO GRÁTIS';
+      mostrarAviso('A conexão demorou demais e não conseguimos confirmar seu cadastro. Confere seu e-mail (e o spam): se o livro não chegou, tenta de novo — se já tiver garantido, a gente te avisa e não gasta outra vaga.');
+    });
 }
 
 form.addEventListener('submit', function(ev) {
@@ -264,14 +313,26 @@ form.addEventListener('submit', function(ev) {
   botao.disabled = true;
   botao.textContent = 'ENVIANDO...';
 
+  // Guarda quantas vagas restam antes de enviar, pra conferir depois
+  // se o POST estourar o tempo (ver verificarAposTimeout).
+  var restamAntes = parseInt(document.getElementById('restam').textContent, 10);
+  if (isNaN(restamAntes)) restamAntes = null;
+
+  // Timeout de 25s no POST: sem isso, uma conexão travada deixava o
+  // botão em ENVIANDO... pra sempre.
+  var controlador = new AbortController();
+  var temporizador = setTimeout(function(){ controlador.abort(); }, 25000);
+
   // text/plain evita o preflight de CORS; o Apps Script lê o JSON do corpo.
   fetch(APPS_SCRIPT_URL, {
     method: 'POST',
     headers: {'Content-Type': 'text/plain;charset=utf-8'},
-    body: JSON.stringify(dados)
+    body: JSON.stringify(dados),
+    signal: controlador.signal
   })
   .then(function(r){ return r.json(); })
   .then(function(d) {
+    clearTimeout(temporizador);
     if (d.ok) {
       form.style.display = 'none';
       var texto = 'Seu livro já foi enviado pro seu e-mail — confere a caixa de entrada (e o spam, vai que).';
@@ -297,7 +358,13 @@ form.addEventListener('submit', function(ev) {
       mostrarAviso(d.mensagem || 'Algo deu errado no envio. Confere os dados e tenta de novo.');
     }
   })
-  .catch(function() {
+  .catch(function(erro) {
+    clearTimeout(temporizador);
+    if (erro && erro.name === 'AbortError') {
+      botao.textContent = 'CONFIRMANDO...';
+      verificarAposTimeout(restamAntes, 1);
+      return;
+    }
     botao.disabled = false;
     botao.textContent = 'QUERO MEU LIVRO GRÁTIS';
     mostrarAviso('A conexão falhou no meio do caminho. Tenta de novo — se já tiver garantido, a gente te avisa e não gasta outra vaga.');
