@@ -46,7 +46,7 @@ button{width:100%;background:#f5b301;color:#111;border:0;border-radius:14px;padd
 #sucesso p{color:#cfc8b8;font-size:16px;line-height:1.55}
 footer{text-align:center;color:#8a8474;font-size:13px;margin-top:28px;line-height:1.6}
 footer a{color:#bdb5a4}
-#contador{display:none;font-size:20px;margin-top:6px}
+#contador{display:none;font-size:20px;margin-top:6px}#lancamento{font-size:20px;margin-top:6px}
 #contador b{font-size:26px}
 .hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
 #aviso{display:none;background:#2a1400;border:1px solid #f5b301;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px;line-height:1.5;text-align:center}
@@ -116,9 +116,9 @@ img{max-width:100%;height:auto}
 <p class="sub">Um livro passo a passo, com fotos, pra fazer a sua cerveja em casa e sentir o orgulho de dizer: <b>“fui eu que fiz”</b>. Nós cuidamos do resto: Sem perder o lúpulo, sem receita no papel — 5 litros com o que você já tem em casa. Grátis pras 100 primeiras pessoas, <b>sem cartão de crédito</b>. Para maiores de 18 anos.</p>
 
 <div class="vagas">
-  São <b>100 exemplares grátis</b> no total, um por pessoa.<br>
-  Depois que acabarem, o livro passa a custar <b>R$ 14,90</b>.<div style="font-size:13px;color:#9a937f;margin-top:6px">Contador real, atualizado a cada cadastro — sem número inventado.</div>
-  <!-- Contador real: preenchido pelo Apps Script (doGet). Sem backend, fica escondido — nada de número fixo. -->
+  <div id="lancamento">Lançamento: só <b>100 exemplares grátis</b>, um por pessoa.</div>
+  Depois que acabarem, o livro passa a custar <b>R$ 14,90</b>.<div id="contador-nota" style="display:none;font-size:13px;color:#9a937f;margin-top:6px">Contador real, atualizado a cada cadastro — sem número inventado.</div>
+  <!-- Contador numérico real (Apps Script): só aparece a partir de 10 cadastros (restam 90 ou menos). Antes disso, só o aviso de lançamento acima. O backend continua contando de verdade — nada de número inventado. -->
   <div id="contador" aria-live="polite">Restam <b id="restam">–</b> de 100 exemplares grátis</div>
 </div>
 
@@ -214,7 +214,7 @@ function mostrarAviso(texto) {
   aviso.scrollIntoView({behavior:'smooth', block:'center'});
 }
 
-function mostrarEsgotado() {
+function mostrarEsgotado() { var l = document.getElementById('lancamento'); if (l) l.style.display = 'none'; var n = document.getElementById('contador-nota'); if (n) n.style.display = 'block';
   form.style.display = 'none';
   var c = document.getElementById('contador');
   c.style.display = 'block';
@@ -228,7 +228,7 @@ function mostrarEsgotado() {
 
 function atualizarContador(restam) {
   if (typeof restam !== 'number') return;
-  if (restam <= 0) { mostrarEsgotado(); return; }
+  if (restam <= 0) { mostrarEsgotado(); return; } /* Honesto: restam vem do backend. Até 9 cadastros (restam > 90), esconde o número e mostra só o lançamento; a partir de 10 cadastros, mostra o contador real. */ document.getElementById('restam').textContent = restam; if (restam > 90) { document.getElementById('contador').style.display = 'none'; document.getElementById('lancamento').style.display = 'block'; document.getElementById('contador-nota').style.display = 'none'; return; } document.getElementById('lancamento').style.display = 'none'; document.getElementById('contador-nota').style.display = 'block';
   document.getElementById('restam').textContent = restam;
   document.getElementById('contador').style.display = 'block';
 }
@@ -250,7 +250,7 @@ function mostrarSucesso(restam) {
   s.scrollIntoView({behavior:'smooth'});
   if (typeof restam === 'number' && restam > 0) {
     atualizarContador(restam);
-  } else if (typeof restam === 'number') {
+  } else if (typeof restam === 'number') { document.getElementById('lancamento').style.display = 'none'; document.getElementById('contador-nota').style.display = 'block';
     document.getElementById('restam').textContent = restam;
     document.getElementById('contador').style.display = 'block';
   }
@@ -336,7 +336,7 @@ form.addEventListener('submit', function(ev) {
     if (d.ok) {
       form.style.display = 'none';
       var texto = 'Seu livro já foi enviado pro seu e-mail — confere a caixa de entrada (e o spam, vai que).';
-      if (d.vaga) texto = 'Você garantiu o exemplar nº ' + d.vaga + ' de 100! ' + texto;
+      if (d.vaga && d.vaga >= 10) texto = 'Você garantiu o exemplar nº ' + d.vaga + ' de 100! ' + texto; // número só a partir de 10 cadastros, igual ao contador
       document.getElementById('sucesso-texto').innerHTML =
         texto + '<br>Enquanto isso, baixe o app grátis e já deixe sua primeira receita pronta:';
       var s = document.getElementById('sucesso');
