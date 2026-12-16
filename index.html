@@ -30,6 +30,8 @@ input,button{font-family:inherit}
 footer{margin-top:34px;color:#777;font-size:14px;line-height:1.6}
 html,body{overflow-x:hidden;max-width:100%}
 img{max-width:100%;height:auto}
+.aval{background:#111;border:1px solid #2c2c2c;border-radius:14px;padding:14px 16px;margin-top:14px;text-align:left}.aval-topo{display:block;color:#f5f0e6;font-weight:800;font-size:15px;text-decoration:none;margin-bottom:6px}.aval-topo span{color:#f5b301;letter-spacing:1px}.aval-item{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:#e8e1d2;font-style:italic;border-left:3px solid #f5b301;padding-left:10px}.aval-item cite{display:block;font-style:normal;font-size:12.5px;color:#9a937f;margin-top:4px}.aval-link{display:block;margin-top:10px;font-size:13px;color:#f5b301}
+body{padding-bottom:70px}
 </style>
 <!-- Meta Pixel com consentimento -->
 <script>
@@ -58,8 +60,8 @@ img{max-width:100%;height:auto}
     d.id='jc-cookie';
     d.setAttribute('role','dialog');
     d.setAttribute('aria-label','Aviso de cookies');
-    d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:1000;background:#161616;color:#f5f0e6;border:1px solid #f5b301;border-radius:14px;padding:14px 16px;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45);max-width:560px;margin:0 auto;text-align:left';
-    d.innerHTML='Usamos cookies de medição da Meta para entender visitas e cadastros e melhorar nossos anúncios. Você pode recusar e usar o site normalmente. <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener" style="color:#f5b301">Política de privacidade</a><div style="display:flex;gap:10px;margin-top:12px"><button id="jc-cookie-accept" type="button" style="flex:1;background:#f5b301;color:#111;border:0;border-radius:10px;padding:11px;font-weight:800;cursor:pointer">Aceitar</button><button id="jc-cookie-decline" type="button" style="flex:1;background:transparent;color:#f5f0e6;border:1px solid #777;border-radius:10px;padding:11px;font-weight:700;cursor:pointer">Recusar</button></div>';
+    d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:1000;background:rgba(22,22,22,.97);color:#cfc8b8;border-top:1px solid #444;padding:8px 12px;font:12.5px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;gap:10px;justify-content:center;text-align:left';
+    d.innerHTML='<span style="flex:1;max-width:330px">Usamos cookies da Meta para medir nossos anúncios. <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener" style="color:#f5b301">Privacidade</a></span><button id="jc-cookie-accept" type="button" style="width:auto;margin:0;background:#f5b301;color:#111;border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer">Aceitar</button><button id="jc-cookie-decline" type="button" style="width:auto;margin:0;background:transparent;color:#cfc8b8;border:1px solid #666;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer">Recusar</button>';
     document.body.appendChild(d);
     document.getElementById('jc-cookie-accept').onclick=function(){
       try{localStorage.setItem(KEY,'accepted');}catch(e){}
@@ -94,6 +96,7 @@ img{max-width:100%;height:auto}
 <h2>App José Cervas</h2>
 <p>Receitas, brassagem guiada com aviso de cada lúpulo, fermentação e calculadoras. Baixe grátis e brasse com o celular do lado da panela.</p>
 <div class="btn"><a href="https://play.google.com/store/apps/details?id=com.josecervas.app">Baixar o app grátis</a></div>
+<div class="aval"><a class="aval-topo" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener"><span>★★★★★</span> 5,0 na Play Store · 5 avaliações</a><blockquote class="aval-item">“ótimo aplicativo ajudou bastante na produção da minha própria cerveja 🍺 super indico”<cite>Guilherme D. · 19/11/2026</cite></blockquote><a class="aval-link" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Ver todas na Play Store →</a></div>
 </article>
 
 <article class="card">
@@ -125,6 +128,9 @@ fetch(APPS_SCRIPT_URL)
     if (d.esgotado || d.restam <= 0) {
       c.innerHTML = 'Os 100 exemplares grátis acabaram';
       document.getElementById('btn-livro').textContent = 'Ver o livro';
+    } else if (d.restam > 90) {
+      /* até 9 cadastros: sem número, só o lançamento (o contador continua real no servidor) */
+      c.innerHTML = 'Lançamento: só 100 exemplares grátis';
     } else {
       document.getElementById('restam').textContent = d.restam;
     }
