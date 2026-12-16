@@ -7,17 +7,18 @@
 <link rel="icon" href="favicon.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#000;color:#f5f0e6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 18px 40px;max-width:480px;margin:0 auto}
-.logo{width:min(520px,100%);height:auto;display:block;margin:0 auto}
-.badge{display:inline-block;background:#f5b301;color:#111;font-weight:800;padding:6px 14px;border-radius:999px;margin:20px 0 12px;font-size:15px}
-h1{font-size:32px;line-height:1.15;margin-bottom:10px}
+body{background:#000;color:#f5f0e6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px 40px;max-width:480px;margin:0 auto}
+.logo{width:170px;height:auto;display:block;margin:0 auto}
+.capa-hero{display:block;width:auto;max-width:78%;max-height:300px;margin:0 auto 16px;border-radius:10px;border:1px solid #333;box-shadow:0 10px 40px rgba(245,179,1,.18);cursor:zoom-in}
+.badge{display:inline-block;background:#f5b301;color:#111;font-weight:800;padding:6px 14px;border-radius:999px;margin:12px 0 10px;font-size:14px}
+h1{font-size:27px;line-height:1.18;margin-bottom:8px}
 h1 span{color:#f5b301}
-.sub{color:#cfc8b8;font-size:17px;line-height:1.45;margin-bottom:20px}
+.sub{color:#cfc8b8;font-size:16px;line-height:1.45;margin-bottom:14px}
 .vagas{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:16px;margin-bottom:20px;text-align:center;font-size:16px;line-height:1.5}
 .vagas b{color:#f5b301}
-.produto{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px;margin-bottom:8px}
+.produto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
 .produto img{width:100%;border-radius:10px;display:block;border:1px solid #333;cursor:zoom-in}
-.cta-topo{display:block;text-align:center;background:#f5b301;color:#111;border-radius:14px;padding:16px;font-size:18px;font-weight:800;text-decoration:none;margin:0 0 20px}
+.cta-topo{display:block;text-align:center;background:#f5b301;color:#111;border-radius:14px;padding:16px;font-size:18px;font-weight:800;text-decoration:none;margin:0 0 14px}
 #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99;padding:18px;align-items:center;justify-content:center;cursor:zoom-out}
 #lightbox img{max-width:100%;max-height:100%;border-radius:12px}
 .legenda{font-size:12.5px;color:#9a937f;text-align:center;margin-bottom:20px}
@@ -56,6 +57,8 @@ footer a{color:#bdb5a4}
 button:disabled{opacity:.55;cursor:wait}
 html,body{overflow-x:hidden;max-width:100%}
 img{max-width:100%;height:auto}
+.aval{background:#111;border:1px solid #2c2c2c;border-radius:14px;padding:14px 16px;margin-top:14px;text-align:left}.aval-topo{display:block;color:#f5f0e6;font-weight:800;font-size:15px;text-decoration:none;margin-bottom:6px}.aval-topo span{color:#f5b301;letter-spacing:1px}.aval-item{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:#e8e1d2;font-style:italic;border-left:3px solid #f5b301;padding-left:10px}.aval-item cite{display:block;font-style:normal;font-size:12.5px;color:#9a937f;margin-top:4px}.aval-link{display:block;margin-top:10px;font-size:13px;color:#f5b301}
+body{padding-bottom:70px}
 .produto>*{min-width:0}
 </style>
 <!-- Meta Pixel com consentimento -->
@@ -85,8 +88,8 @@ img{max-width:100%;height:auto}
     d.id='jc-cookie';
     d.setAttribute('role','dialog');
     d.setAttribute('aria-label','Aviso de cookies');
-    d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:1000;background:#161616;color:#f5f0e6;border:1px solid #f5b301;border-radius:14px;padding:14px 16px;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45);max-width:560px;margin:0 auto;text-align:left';
-    d.innerHTML='Usamos cookies de medição da Meta para entender visitas e cadastros e melhorar nossos anúncios. Você pode recusar e usar o site normalmente. <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener" style="color:#f5b301">Política de privacidade</a><div style="display:flex;gap:10px;margin-top:12px"><button id="jc-cookie-accept" type="button" style="flex:1;background:#f5b301;color:#111;border:0;border-radius:10px;padding:11px;font-weight:800;cursor:pointer">Aceitar</button><button id="jc-cookie-decline" type="button" style="flex:1;background:transparent;color:#f5f0e6;border:1px solid #777;border-radius:10px;padding:11px;font-weight:700;cursor:pointer">Recusar</button></div>';
+    d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:1000;background:rgba(22,22,22,.97);color:#cfc8b8;border-top:1px solid #444;padding:8px 12px;font:12.5px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;gap:10px;justify-content:center';
+    d.innerHTML='<span style="flex:1;max-width:330px">Usamos cookies da Meta para medir nossos anúncios. <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener" style="color:#f5b301">Privacidade</a></span><button id="jc-cookie-accept" type="button" style="width:auto;margin:0;background:#f5b301;color:#111;border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer">Aceitar</button><button id="jc-cookie-decline" type="button" style="width:auto;margin:0;background:transparent;color:#cfc8b8;border:1px solid #666;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer">Recusar</button>';
     document.body.appendChild(d);
     document.getElementById('jc-cookie-accept').onclick=function(){
       try{localStorage.setItem(KEY,'accepted');}catch(e){}
@@ -113,7 +116,9 @@ img{max-width:100%;height:auto}
 <img class="logo" src="logo.jpg" alt="José Cervas">
 <div class="badge">SÓ AS 100 PRIMEIRAS PESSOAS · 18+</div>
 <h1>Faça sua primeira cerveja em casa — <span>livro grátis em PDF</span></h1>
-<p class="sub">Um livro passo a passo, com fotos, pra fazer a sua cerveja em casa e sentir o orgulho de dizer: <b>“fui eu que fiz”</b>. Nós cuidamos do resto: Sem perder o lúpulo, sem receita no papel — 5 litros com o que você já tem em casa. Grátis pras 100 primeiras pessoas, <b>sem cartão de crédito</b>. Para maiores de 18 anos.</p>
+<p class="sub">5 receitas de 5 litros, passo a passo com desenhos, usando a panela que você já tem em casa.</p>
+<img class="capa-hero" src="capa-01.jpg" alt="Capa do livro Primeira Brassagem">
+<a class="cta-topo" href="#f">Quero meu livro grátis</a>
 
 <div class="vagas">
   <div id="lancamento">Lançamento: só <b>100 exemplares grátis</b>, um por pessoa.</div>
@@ -122,14 +127,13 @@ img{max-width:100%;height:auto}
   <div id="contador" aria-live="polite">Restam <b id="restam">–</b> de 100 exemplares grátis</div>
 </div>
 
-<a class="cta-topo" href="#f">Quero meu livro grátis</a><p class="sem-cartao">Grátis de verdade: <b>sem cartão de crédito</b>, sem pegadinha. Só para maiores de 18 anos.</p>
+<p class="sem-cartao">Grátis de verdade: <b>sem cartão de crédito</b>.</p>
 
 <div class="produto">
-  <img src="capa-01.jpg" alt="Capa do livro Primeira Brassagem">
   <img src="interna1-16.jpg" alt="Página interna: mostura no fogão de casa, com desenho explicativo">
   <img src="receita-31.jpg" alt="Página interna: receita com ingredientes e QR Code">
 </div>
-<p class="legenda">Prova real: a capa e as páginas internas do livro, do jeito que ele é — toque em cada imagem pra ampliar e ler. Passo a passo com desenhos, sem jargão.</p>
+<p class="legenda">Veja por dentro — toque nas páginas pra ampliar e ler.</p>
 
 <ul>
   <li>Livro completo em PDF, do equipamento de casa ao envase</li>
@@ -147,7 +151,7 @@ img{max-width:100%;height:auto}
   5. Stout Seca de Domingo</p>
 </div>
 
-<form id="f"><h2 class="form-titulo">Receba o livro no seu e-mail</h2><p class="form-sub">Comece pelo e-mail: é pra ele que o PDF vai. <b>Sem cartão de crédito.</b> O WhatsApp é opcional e fica recolhido aqui embaixo — só abre se você quiser.</p>
+<form id="f"><h2 class="form-titulo">Receba o livro no seu e-mail</h2><p class="form-sub">O PDF vai pro seu e-mail. O WhatsApp é opcional.</p>
   <label for="email">Seu e-mail — é pra onde o livro vai</label>
   <input id="email" type="email" placeholder="voce@email.com" autocomplete="email" required>
   <label for="nome">Seu nome</label>
@@ -168,7 +172,7 @@ img{max-width:100%;height:auto}
     <input id="empresa" type="text" tabindex="-1" autocomplete="off">
   </div>
   <button type="submit" id="botao">QUERO MEU LIVRO GRÁTIS</button>
-  <p class="obs">Sem cartão de crédito. O livro em PDF + receitas chega no seu e-mail na hora (e no WhatsApp, só se preencher o campo opcional). (Confere o spam, vai que.)</p>
+  <p class="obs">O livro em PDF + receitas chega no seu e-mail na hora. (Confere o spam, vai que.)</p>
   <div id="aviso" role="alert"></div>
 </form>
 
@@ -180,6 +184,7 @@ img{max-width:100%;height:auto}
 </div>
 
 <a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis</a>
+<div class="aval"><p style="font-size:13px;color:#9a937f;margin-bottom:8px">O que dizem do app José Cervas:</p><a class="aval-topo" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener"><span>★★★★★</span> 5,0 na Play Store · 5 avaliações</a><blockquote class="aval-item">“ótimo aplicativo ajudou bastante na produção da minha própria cerveja 🍺 super indico”<cite>Guilherme D. · 19/11/2026</cite></blockquote><blockquote class="aval-item">“Muito bom esse app, vi sem pretensão alguma, apartir de um comentário que eu vi em um video, ele é tipo um beerfather, …”<cite>Pedro H. · 05/11/2026</cite></blockquote><blockquote class="aval-item">“app muito divertido e excelente funcionamento venha fazer parte dessa divertida experiência”<cite>Rafael M. · 09/11/2026</cite></blockquote><a class="aval-link" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Ver todas na Play Store →</a></div>
 
 <div id="sucesso">
   <h2>Pronto! 🎉</h2>
@@ -373,7 +378,7 @@ form.addEventListener('submit', function(ev) {
 </script>
 <div id="lightbox" role="dialog" aria-label="Página ampliada"><img alt="Página do livro ampliada"></div>
 <script>
-document.querySelectorAll(".produto img").forEach(function(img){img.addEventListener("click",function(){var lb=document.getElementById("lightbox");lb.querySelector("img").src=img.src;lb.style.display="flex";});});
+document.querySelectorAll(".produto img, .capa-hero").forEach(function(img){img.addEventListener("click",function(){var lb=document.getElementById("lightbox");lb.querySelector("img").src=img.src;lb.style.display="flex";});});
 document.getElementById("lightbox").addEventListener("click",function(){this.style.display="none";});
 </script>
 </body>
