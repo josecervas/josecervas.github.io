@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deixe sua opinião — Primeira Brassagem | José Cervas</title>
+<meta name="description" content="Você garantiu o livro Primeira Brassagem? Conta pra gente o que achou: nota e opinião em 1 minuto.">
+<link rel="icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#f5f0e6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 18px 40px;max-width:480px;margin:0 auto}
+.logo{width:min(520px,100%);height:auto;display:block;margin:0 auto}
+.badge{display:inline-block;background:#f5b301;color:#111;font-weight:800;padding:6px 14px;border-radius:999px;margin:20px 0 12px;font-size:15px}
+h1{font-size:32px;line-height:1.15;margin-bottom:10px}
+h1 span{color:#f5b301}
+.sub{color:#cfc8b8;font-size:17px;line-height:1.45;margin-bottom:20px}
+form{background:#161616;border:1px solid #2c2c2c;border-radius:18px;padding:20px}
+label{display:block;font-size:14px;color:#cfc8b8;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],input[type=email],textarea{width:100%;background:#0d0d0d;border:1px solid #3a3a3a;border-radius:12px;padding:14px;font-size:16px;color:#fff;font-family:inherit}
+textarea{min-height:130px;resize:vertical;line-height:1.45}
+.nota{display:flex;gap:8px;margin-top:6px}
+.nota label{flex:1;margin:0;cursor:pointer;position:relative}
+.nota input{position:absolute;opacity:0;pointer-events:none}
+.nota span{display:block;text-align:center;background:#0d0d0d;border:1px solid #3a3a3a;border-radius:12px;padding:13px 0;font-size:18px;font-weight:800;color:#cfc8b8}
+.nota input:checked+span{background:#f5b301;border-color:#f5b301;color:#111}
+.nota input:focus-visible+span{outline:2px solid #f5b301;outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:13.5px;color:#bdb5a4;line-height:1.45;cursor:pointer}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:#f5b301;flex:none}
+button{width:100%;background:#f5b301;color:#111;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;margin-top:18px;font-family:inherit}
+button:disabled{opacity:.55;cursor:wait}
+.obs{font-size:13px;color:#a9a37f;text-align:center;margin-top:12px;line-height:1.45}
+#aviso{display:none;background:#2a1400;border:1px solid #f5b301;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px;line-height:1.5;text-align:center}
+#sucesso{display:none;background:#161616;border:2px solid #f5b301;border-radius:18px;padding:24px 20px;text-align:center;margin-top:20px}
+#sucesso h2{font-size:26px;margin-bottom:10px}
+#sucesso p{color:#cfc8b8;font-size:16px;line-height:1.55}
+#sucesso a{color:#f5b301;font-weight:700}
+footer{color:#8a8474;font-size:13px;text-align:center;margin-top:28px;line-height:1.6}
+footer a{color:#bdb5a4}
+.hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
+img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<img class="logo" src="/logo.jpg" alt="José Cervas">
+<span class="badge">Sua opinião vale muito 🍺</span>
+<h1>O que você achou do <span>Primeira Brassagem</span>?</h1>
+<p class="sub">Você garantiu seu exemplar grátis — agora conta pra gente como foi. Leva 1 minuto e ajuda a melhorar o livro e o app.</p>
+<form id="form-opiniao" novalidate>
+<label for="nome">Seu nome</label>
+<input type="text" id="nome" name="nome" autocomplete="name" required placeholder="Como você se chama?">
+<label for="email">E-mail usado no cadastro do livro</label>
+<input type="email" id="email" name="email" autocomplete="email" required placeholder="voce@email.com">
+<label id="nota-label">Sua nota para o livro</label>
+<div class="nota" role="radiogroup" aria-labelledby="nota-label">
+<label><input type="radio" name="nota" value="1"><span>1</span></label>
+<label><input type="radio" name="nota" value="2"><span>2</span></label>
+<label><input type="radio" name="nota" value="3"><span>3</span></label>
+<label><input type="radio" name="nota" value="4"><span>4</span></label>
+<label><input type="radio" name="nota" value="5"><span>5</span></label>
+</div>
+<label for="opiniao">Sua opinião</label>
+<textarea id="opiniao" name="opiniao" maxlength="1000" required placeholder="O que mais ajudou? O que faltou ou ficou confuso? Já fez sua primeira cerveja?"></textarea>
+<label class="check"><input type="checkbox" id="autoriza"><span>Pode publicar minha opinião com meu primeiro nome (opcional).</span></label>
+<div class="hp" aria-hidden="true"><label>Empresa<input type="text" id="empresa" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" id="enviar">Enviar minha opinião</button>
+<p class="obs">Use o mesmo e-mail do cadastro para a gente reconhecer seu exemplar. Sem spam.</p>
+<div id="aviso" role="alert"></div>
+</form>
+<div id="sucesso">
+<h2>Obrigado! 🍻</h2>
+<p>Sua opinião foi registrada. É ela que ajuda a próxima brassagem — a sua e a de quem vem depois — a ficar ainda melhor.</p>
+<p style="margin-top:12px"><a href="/livro/">Voltar para a página do livro</a></p>
+</div>
+<footer>José Cervas — Faça a sua cerveja, nós cuidamos do resto.<br><a href="/livro/">Página do livro</a> · Maiores de 18. Beba com moderação.</footer>
+<script>
+var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTs3KcbtBkcusHfBCFm0cue6K_KpN4rLHZDKgsG3Ebn1MOmV9htbMXyN1F53PfJDcA/exec';
+var form = document.getElementById('form-opiniao');
+var aviso = document.getElementById('aviso');
+var botao = document.getElementById('enviar');
+function mostrarAviso(texto) {
+  aviso.textContent = texto;
+  aviso.style.display = 'block';
+}
+form.addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  aviso.style.display = 'none';
+  var nome = document.getElementById('nome').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var notaEl = form.querySelector('input[name="nota"]:checked');
+  var opiniao = document.getElementById('opiniao').value.trim();
+  if (nome.length < 2) { mostrarAviso('Conta pra gente seu nome.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { mostrarAviso('Confere seu e-mail.'); return; }
+  if (!notaEl) { mostrarAviso('Escolhe uma nota de 1 a 5.'); return; }
+  if (opiniao.length < 3) { mostrarAviso('Escreve um pouquinho da sua opinião.'); return; }
+  var params = new URLSearchParams(window.location.search);
+  var origem = (params.get('origem') || 'opiniao-site').slice(0, 60);
+  botao.disabled = true;
+  botao.textContent = 'Enviando...';
+  var callback = 'opiniaoCb' + Date.now();
+  var script = document.createElement('script');
+  var timer = setTimeout(function () { limpar(); mostrarAviso('A conexão demorou. Tenta de novo em instantes.'); }, 25000);
+  function limpar() {
+    clearTimeout(timer);
+    delete window[callback];
+    if (script.parentNode) script.parentNode.removeChild(script);
+    botao.disabled = false;
+    botao.textContent = 'Enviar minha opinião';
+  }
+  window[callback] = function (dados) {
+    limpar();
+    if (dados && dados.ok) {
+      form.style.display = 'none';
+      document.getElementById('sucesso').style.display = 'block';
+      window.scrollTo(0, 0);
+    } else {
+      mostrarAviso((dados && dados.mensagem) || 'Não encontramos esse e-mail entre os cadastrados do livro. Confira se é o mesmo e-mail usado no cadastro.');
+    }
+  };
+  script.onerror = function () { limpar(); mostrarAviso('Algo deu errado no envio. Tenta de novo em instantes.'); };
+  var qs = 'acao=opiniao&callback=' + encodeURIComponent(callback)
+    + '&nome=' + encodeURIComponent(nome)
+    + '&email=' + encodeURIComponent(email)
+    + '&nota=' + encodeURIComponent(notaEl.value)
+    + '&opiniao=' + encodeURIComponent(opiniao)
+    + '&autoriza=' + (document.getElementById('autoriza').checked ? 'sim' : 'nao')
+    + '&empresa=' + encodeURIComponent(document.getElementById('empresa').value)
+    + '&origem=' + encodeURIComponent(origem);
+  script.src = APPS_SCRIPT_URL + '?' + qs;
+  document.body.appendChild(script);
+});
+</script>
+</body>
+</html>
