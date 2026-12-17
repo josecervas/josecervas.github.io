@@ -33,11 +33,11 @@ img{max-width:100%;height:auto}
 .aval{background:#111;border:1px solid #2c2c2c;border-radius:14px;padding:14px 16px;margin-top:14px;text-align:left}.aval-topo{display:block;color:#f5f0e6;font-weight:800;font-size:15px;text-decoration:none;margin-bottom:6px}.aval-topo span{color:#f5b301;letter-spacing:1px}.aval-item{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:#e8e1d2;font-style:italic;border-left:3px solid #f5b301;padding-left:10px}.aval-item cite{display:block;font-style:normal;font-size:12.5px;color:#9a937f;margin-top:4px}.aval-link{display:block;margin-top:10px;font-size:13px;color:#f5b301}
 body{padding-bottom:70px}
 </style>
-<!-- Meta Pixel com consentimento -->
+<!-- Meta Pixel e Microsoft Clarity com consentimento -->
 <script>
 (function(){
   var PIXEL_ID='1499585605615356';
-  var KEY='jc_cookie_consent';
+  var KEY='jc_cookie_consent_v2';
   window.jcTrackLead=function(){
     try{
       if(window.fbq && localStorage.getItem(KEY)==='accepted'){
@@ -45,8 +45,8 @@ body{padding-bottom:70px}
       }
     }catch(e){}
   };
-  function loadPixel(){
-    if(window.fbq) return;
+  function loadClarity(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zufwpiiq4q");} function loadPixel(){loadClarity();
+    function loadPixel(){loadClarity();if(window.fbq) return;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init',PIXEL_ID);
     fbq('track','PageView');
@@ -61,7 +61,7 @@ body{padding-bottom:70px}
     d.setAttribute('role','dialog');
     d.setAttribute('aria-label','Aviso de cookies');
     d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:1000;background:rgba(22,22,22,.97);color:#cfc8b8;border-top:1px solid #444;padding:8px 12px;font:12.5px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;gap:10px;justify-content:center;text-align:left';
-    d.innerHTML='<span style="flex:1;max-width:330px">Usamos cookies da Meta para medir nossos anúncios. <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener" style="color:#f5b301">Privacidade</a></span><button id="jc-cookie-accept" type="button" style="width:auto;margin:0;background:#f5b301;color:#111;border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer">Aceitar</button><button id="jc-cookie-decline" type="button" style="width:auto;margin:0;background:transparent;color:#cfc8b8;border:1px solid #666;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer">Recusar</button>';
+    d.innerHTML='<span style="flex:1;max-width:330px">Usamos cookies da Meta (anúncios) e do Microsoft Clarity (mapas de calor e gravações de sessão, com conteúdo confidencial mascarado) para medir e melhorar o site. Só carregamos se você aceitar. <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener" style="color:#f5b301">Privacidade</a></span><button id="jc-cookie-accept" type="button" style="width:auto;margin:0;background:#f5b301;color:#111;border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer">Aceitar</button><button id="jc-cookie-decline" type="button" style="width:auto;margin:0;background:transparent;color:#cfc8b8;border:1px solid #666;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer">Recusar</button>';
     document.body.appendChild(d);
     document.getElementById('jc-cookie-accept').onclick=function(){
       try{localStorage.setItem(KEY,'accepted');}catch(e){}
