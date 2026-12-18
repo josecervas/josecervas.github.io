@@ -57,6 +57,15 @@ footer a{color:#bdb5a4}
 button:disabled{opacity:.55;cursor:wait}
 html,body{overflow-x:hidden;max-width:100%}
 img{max-width:100%;height:auto}
+.ponte{background:#111;border:1px solid #2c2c2c;border-radius:14px;padding:14px 16px;margin:0 0 14px;text-align:left;font-size:15px;line-height:1.45;color:#e8e1d2}
+.ponte b{color:#f5b301}
+.ponte a.app{margin:10px 0 0}
+.mini{display:block;text-align:center;font-size:14px;color:#f5b301;margin:-6px 0 14px}
+#jc-sheet{display:none;position:fixed;left:0;right:0;bottom:0;z-index:1001;background:#161616;border-top:2px solid #f5b301;border-radius:18px 18px 0 0;padding:18px 18px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.6);text-align:center}
+#jc-sheet h3{font-size:19px;margin-bottom:6px}
+#jc-sheet p{font-size:15px;color:#cfc8b8;line-height:1.45;margin-bottom:12px}
+#jc-sheet a.app{margin:0;background:#f5b301;color:#111;border-color:#f5b301}
+#jc-sheet button{background:transparent;color:#9a937f;font-size:14px;font-weight:600;padding:10px;margin-top:6px}
 .aval{background:#111;border:1px solid #2c2c2c;border-radius:14px;padding:14px 16px;margin-top:14px;text-align:left}.aval-topo{display:block;color:#f5f0e6;font-weight:800;font-size:15px;text-decoration:none;margin-bottom:6px}.aval-topo span{color:#f5b301;letter-spacing:1px}.aval-item{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:#e8e1d2;font-style:italic;border-left:3px solid #f5b301;padding-left:10px}.aval-item cite{display:block;font-style:normal;font-size:12.5px;color:#9a937f;margin-top:4px}.aval-link{display:block;margin-top:10px;font-size:13px;color:#f5b301}
 body{padding-bottom:70px}
 .produto>*{min-width:0}
@@ -89,7 +98,7 @@ body{padding-bottom:70px}
     d.setAttribute('role','dialog');
     d.setAttribute('aria-label','Aviso de cookies');
     d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:1000;background:rgba(22,22,22,.97);color:#cfc8b8;border-top:1px solid #444;padding:8px 12px;font:12.5px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;gap:10px;justify-content:center';
-    d.innerHTML='<span style="flex:1;max-width:330px">Usamos cookies da Meta (anúncios) e do Microsoft Clarity (mapas de calor e gravações de sessão, com conteúdo confidencial mascarado) para medir e melhorar o site. Só carregamos se você aceitar. <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener" style="color:#f5b301">Privacidade</a></span><button id="jc-cookie-accept" type="button" style="width:auto;margin:0;background:#f5b301;color:#111;border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer">Aceitar</button><button id="jc-cookie-decline" type="button" style="width:auto;margin:0;background:transparent;color:#cfc8b8;border:1px solid #666;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer">Recusar</button>';
+    d.innerHTML='<span style="flex:1;max-width:330px">Usamos cookies da Meta e do Clarity para melhorar o site. <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener" style="color:#f5b301">Privacidade</a></span><button id="jc-cookie-accept" type="button" style="width:auto;margin:0;background:#f5b301;color:#111;border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer">Aceitar</button><button id="jc-cookie-decline" type="button" style="width:auto;margin:0;background:transparent;color:#cfc8b8;border:1px solid #666;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer">Recusar</button>';
     document.body.appendChild(d);
     document.getElementById('jc-cookie-accept').onclick=function(){
       try{localStorage.setItem(KEY,'accepted');}catch(e){}
@@ -114,20 +123,20 @@ body{padding-bottom:70px}
 </head>
 <body>
 <img class="logo" src="logo.jpg" alt="José Cervas">
-<div class="badge">SÓ AS 100 PRIMEIRAS PESSOAS · 18+</div>
+<div class="badge">GRÁTIS ATÉ 25/12 · 18+</div>
 <h1>Faça sua primeira cerveja em casa — <span>livro grátis em PDF</span></h1>
 <p class="sub">5 receitas de 5 litros, passo a passo com desenhos, usando a panela que você já tem em casa.</p>
 <img class="capa-hero" src="capa-01.jpg" alt="Capa do livro Primeira Brassagem">
-<a class="cta-topo" href="https://drive.google.com/drive/folders/1OwhG8A2xtno0uwLLmHzC9gDcQbTtevYO?usp=sharing" target="_blank" rel="noopener">Quero meu livro grátis</a>
+<a class="cta-topo" href="https://drive.google.com/file/d/14aZiKod4bFDyvNkp4q3njKlxGGSKR3IT/view" target="_blank" rel="noopener">Baixar o livro grátis (PDF)</a>
 
-<div class="vagas">
-  <div id="lancamento">Lançamento: só <b>100 exemplares grátis</b>, um por pessoa.</div>
-  Depois que acabarem, o livro passa a custar <b>R$ 14,90</b>.<div id="contador-nota" style="display:none;font-size:13px;color:#9a937f;margin-top:6px">Contador real, atualizado a cada cadastro — sem número inventado.</div>
+<div class="ponte"><b>As 5 receitas abrem direto no app José Cervas.</b> Aponte a câmera pro QR Code da receita e ela entra pronta, com aviso de cada lúpulo na hora da brassagem.<a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis (Android)</a></div>
+<div class="vagas" hidden>
+  <div id="lancamento"></div><div id="contador-nota" style="display:none;font-size:13px;color:#9a937f;margin-top:6px">Contador real, atualizado a cada cadastro — sem número inventado.</div>
   <!-- Contador numérico real (Apps Script): só aparece a partir de 10 cadastros (restam 90 ou menos). Antes disso, só o aviso de lançamento acima. O backend continua contando de verdade — nada de número inventado. -->
   <div id="contador" aria-live="polite">Restam <b id="restam">–</b> de 100 exemplares grátis</div>
 </div>
 
-<p class="sem-cartao">Grátis de verdade: <b>sem cartão de crédito</b>.</p>
+<p class="sem-cartao">Sem cadastro e <b>sem cartão de crédito</b>. Grátis até 25/12.</p>
 
 <div class="produto">
   <img src="interna1-16.jpg" alt="Página interna: mostura no fogão de casa, com desenho explicativo">
@@ -151,7 +160,7 @@ body{padding-bottom:70px}
   5. Stout Seca de Domingo</p>
 </div>
 
-<div class="vagas"><b>Download direto, sem cadastro, até 25/12</b><br>Baixe o livro em PDF e as receitas em JSON na pasta do Google Drive.</div> <a class="cta-topo" href="https://drive.google.com/drive/folders/1OwhG8A2xtno0uwLLmHzC9gDcQbTtevYO?usp=sharing" target="_blank" rel="noopener">Baixar o livro grátis (PDF + receitas)</a> <form id="f" hidden><h2 class="form-titulo">Receba o livro no seu e-mail</h2><p class="form-sub">O PDF vai pro seu e-mail. O WhatsApp é opcional.</p>
+<div class="vagas"><b>Download direto, sem cadastro, até 25/12</b><br>O livro em PDF abre no Google Drive. As receitas em JSON ficam na pasta completa.</div> <a class="cta-topo" href="https://drive.google.com/file/d/14aZiKod4bFDyvNkp4q3njKlxGGSKR3IT/view" target="_blank" rel="noopener">Baixar o livro grátis (PDF)</a><a class="mini" href="https://drive.google.com/drive/folders/1OwhG8A2xtno0uwLLmHzC9gDcQbTtevYO?usp=sharing" target="_blank" rel="noopener">Pasta completa (PDF + receitas em JSON)</a> <form id="f" hidden><h2 class="form-titulo">Receba o livro no seu e-mail</h2><p class="form-sub">O PDF vai pro seu e-mail. O WhatsApp é opcional.</p>
   <label for="email">Seu e-mail — é pra onde o livro vai</label>
   <input id="email" type="email" placeholder="voce@email.com" autocomplete="email" required>
   <label for="nome">Seu nome</label>
@@ -180,16 +189,16 @@ body{padding-bottom:70px}
   <h2>Os 100 exemplares acabaram 😅</h2>
   <p>Mas o livro continua aqui: agora por <b>R$ 14,90</b>, com as 5 receitas e o arquivo pra importar no app.</p>
   <a class="app" id="comprar" href="#" target="_blank" rel="noopener">Comprar o livro — R$ 14,90</a>
-  <a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis</a>
+  <a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis (Android)</a>
 </div>
 
-<a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis</a>
+<a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis (Android)</a>
 <div class="aval"><p style="font-size:13px;color:#9a937f;margin-bottom:8px">O que dizem do app José Cervas:</p><a class="aval-topo" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener"><span>★★★★★</span> 5,0 na Play Store · 5 avaliações</a><blockquote class="aval-item">“ótimo aplicativo ajudou bastante na produção da minha própria cerveja 🍺 super indico”<cite>Guilherme D. · 19/11/2026</cite></blockquote><blockquote class="aval-item">“Muito bom esse app, vi sem pretensão alguma, apartir de um comentário que eu vi em um video, ele é tipo um beerfather, …”<cite>Pedro H. · 05/11/2026</cite></blockquote><blockquote class="aval-item">“app muito divertido e excelente funcionamento venha fazer parte dessa divertida experiência”<cite>Rafael M. · 09/11/2026</cite></blockquote><a class="aval-link" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Ver todas na Play Store →</a></div>
 
 <div id="sucesso">
   <h2>Pronto! 🎉</h2>
   <p id="sucesso-texto">Seu livro já foi enviado pro seu e-mail — confere a caixa de entrada (e o spam, vai que).<br>Enquanto isso, baixe o app grátis e já deixe sua primeira receita pronta:</p>
-  <a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis</a>
+  <a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis (Android)</a>
 </div>
 
 <div class="troca">
@@ -201,6 +210,16 @@ body{padding-bottom:70px}
   E beba melhor, fazendo a sua cerveja.<br>
   contatojosecervas@gmail.com · <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>
 </footer>
+<div id="jc-sheet" role="dialog" aria-label="Instale o app">
+  <h3>📖 Seu livro está abrindo!</h3>
+  <p>Agora instale o app grátis e aponte a câmera pro QR Code de cada receita: ela entra pronta pra brassar.</p>
+  <a class="app" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Baixar o app grátis (Android)</a>
+  <button type="button" onclick="document.getElementById('jc-sheet').style.display='none'">Agora não</button>
+</div>
+<script>
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="drive.google.com"]'):null;if(!a)return;setTimeout(function(){var s=document.getElementById('jc-sheet');if(s)s.style.display='block';},400);});
+</script>
+
 <script>
 // ====== CONFIGURAÇÃO (preencher ao publicar) ======
 // URL do Web App do Apps Script (termina em /exec). Ver PASSO-A-PASSO.md.
