@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>José Cervas — Faça a sua cerveja, nós cuidamos do resto</title>
-<meta name="description" content="App grátis pra cervejeiro caseiro e livro Primeira Brassagem: 5 litros com o que você tem em casa. Os 100 primeiros exemplares são grátis.">
+<meta name="description" content="App grátis pra cervejeiro caseiro e livro Primeira Brassagem: 5 litros com o que você tem em casa. Grátis até 25/12.">
 <link rel="icon" href="favicon.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -61,7 +61,7 @@ body{padding-bottom:70px}
     d.setAttribute('role','dialog');
     d.setAttribute('aria-label','Aviso de cookies');
     d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:1000;background:rgba(22,22,22,.97);color:#cfc8b8;border-top:1px solid #444;padding:8px 12px;font:12.5px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;gap:10px;justify-content:center;text-align:left';
-    d.innerHTML='<span style="flex:1;max-width:330px">Usamos cookies da Meta (anúncios) e do Microsoft Clarity (mapas de calor e gravações de sessão, com conteúdo confidencial mascarado) para medir e melhorar o site. Só carregamos se você aceitar. <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener" style="color:#f5b301">Privacidade</a></span><button id="jc-cookie-accept" type="button" style="width:auto;margin:0;background:#f5b301;color:#111;border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer">Aceitar</button><button id="jc-cookie-decline" type="button" style="width:auto;margin:0;background:transparent;color:#cfc8b8;border:1px solid #666;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer">Recusar</button>';
+    d.innerHTML='<span style="flex:1;max-width:330px">Usamos cookies da Meta e do Clarity para melhorar o site. <a href="https://josecervas.github.io/jose-cervas-temas/privacidade/" target="_blank" rel="noopener" style="color:#f5b301">Privacidade</a></span><button id="jc-cookie-accept" type="button" style="width:auto;margin:0;background:#f5b301;color:#111;border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer">Aceitar</button><button id="jc-cookie-decline" type="button" style="width:auto;margin:0;background:transparent;color:#cfc8b8;border:1px solid #666;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer">Recusar</button>';
     document.body.appendChild(d);
     document.getElementById('jc-cookie-accept').onclick=function(){
       try{localStorage.setItem(KEY,'accepted');}catch(e){}
@@ -95,16 +95,15 @@ body{padding-bottom:70px}
 <img class="icone" src="icone-app.png" alt="Ícone do app José Cervas">
 <h2>App José Cervas</h2>
 <p>Receitas, brassagem guiada com aviso de cada lúpulo, fermentação e calculadoras. Baixe grátis e brasse com o celular do lado da panela.</p>
-<div class="btn"><a href="https://play.google.com/store/apps/details?id=com.josecervas.app">Baixar o app grátis</a></div>
+<div class="btn"><a href="https://play.google.com/store/apps/details?id=com.josecervas.app">Baixar o app grátis (Android)</a></div>
 <div class="aval"><a class="aval-topo" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener"><span>★★★★★</span> 5,0 na Play Store · 5 avaliações</a><blockquote class="aval-item">“ótimo aplicativo ajudou bastante na produção da minha própria cerveja 🍺 super indico”<cite>Guilherme D. · 19/11/2026</cite></blockquote><a class="aval-link" href="https://play.google.com/store/apps/details?id=com.josecervas.app" target="_blank" rel="noopener">Ver todas na Play Store →</a></div>
 </article>
 
 <article class="card">
-<span class="selo">SÓ AS 100 PRIMEIRAS PESSOAS</span>
+<span class="selo">GRÁTIS ATÉ 25/12</span>
 <img src="capa-01.jpg" alt="Capa do livro Primeira Brassagem">
 <h2>Livro Primeira Brassagem grátis</h2>
-<p>5 litros com o que você tem em casa: panela comum, galão de água como fermentador e garrafa PET. 5 receitas com QR Code pra importar no app. Depois que acabarem, passa a custar R$ 14,90.</p>
-<div id="contador">100 grátis · Restam <b id="restam">–</b> de 100</div>
+<p>5 litros com o que você tem em casa: panela comum, galão de água como fermentador e garrafa PET. 5 receitas com QR Code que abrem direto no app. Download sem cadastro.</p>
 <div class="btn"><a id="btn-livro" href="livro/">Pegar o livro grátis</a></div>
 </article>
 </section>
@@ -120,23 +119,7 @@ body{padding-bottom:70px}
 
 <script>
 var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTs3KcbtBkcusHfBCFm0cue6K_KpN4rLHZDKgsG3Ebn1MOmV9htbMXyN1F53PfJDcA/exec';
-fetch(APPS_SCRIPT_URL)
-  .then(function(r){ return r.json(); })
-  .then(function(d){
-    if (!d || !d.ok) return;
-    var c = document.getElementById('contador');
-    if (d.esgotado || d.restam <= 0) {
-      c.innerHTML = 'Os 100 exemplares grátis acabaram';
-      document.getElementById('btn-livro').textContent = 'Ver o livro';
-    } else if (d.restam > 90) {
-      /* até 9 cadastros: sem número, só o lançamento (o contador continua real no servidor) */
-      c.innerHTML = 'Lançamento: só 100 exemplares grátis';
-    } else {
-      document.getElementById('restam').textContent = d.restam;
-    }
-    c.style.display = 'block';
-  })
-  .catch(function(){ /* sem contador, sem urgência falsa */ });
+/* contador desligado: livro com download aberto até 25/12 */
 </script>
 </body>
 </html>
