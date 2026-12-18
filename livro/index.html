@@ -66,7 +66,7 @@ body{padding-bottom:70px}
 (function(){
   var PIXEL_ID='1499585605615356';
   var KEY='jc_cookie_consent_v2';
-  window.jcTrackLead=function(){
+  window.jcTrackPlayStore=function(link){try{if(!(window.fbq&&localStorage.getItem(KEY)==='accepted'))return;var q=new URLSearchParams(location.search);var p={source:location.pathname.indexOf('/livro')===0?'livro':'home',page_path:location.pathname,referrer:document.referrer||'',link_url:link?link.href:'',link_text:link?(link.textContent||'').trim().replace(/\s+/g,' ').slice(0,120):''};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=q.get(k);if(v)p[k]=v;});fbq('trackCustom','ClickPlayStore',p);}catch(e){}};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="play.google.com"]'):null;if(a)window.jcTrackPlayStore(a);},true);window.jcTrackLead=function(){
     try{
       if(window.fbq && localStorage.getItem(KEY)==='accepted'){
         fbq('track','Lead',{content_name:'Livro Primeira Brassagem'});
